@@ -1,0 +1,56 @@
+models:
+  - name: stg_job_postings
+    description: >
+      One row per posting per scrape day - a job re-scraped across days
+      keeps very row.
+    config:
+      persist_docs:
+        relation: true
+        columns: true
+    columns:
+    - name: job_id
+      description: >
+        The scraper's posting id. Not unique at this grain by design; 
+        uniqueness is promised, and tested, at fct_job_postings. 
+    - name: job_title
+      description: The title of the job posting.
+    - name: company_name
+      description: The trimmed name of the company posting the job, the natural key of dim_company.
+    - name: job_location
+      description: The location of the job posting.
+    - name: job_via
+      description: The platform on which the job posting was found.
+    - name: job_posted_at
+      description: The date and time the job posting was made.
+    - name: job_salary
+      description: Raw salary text, unparsed for now.
+    - name: job_schedule_type
+      description: The type of schedule for the job (e.g., full-time, part-time, contract).
+    - name: job_work_from_home
+      description: Indicates if the job allows working from home.
+    - name: job_extensions_raw
+      description: The raw extensions JSON for the job posting, if available.
+    - name: searched_at
+      description: The date and time the job posting was scraped.
+    - name: search_term
+      description: The search term used to find the job posting.
+    - name: search_location
+      description: The location used in the search for the job posting.
+    - name: search_date
+      description: Scrape day; doubles as the incremental high-water mark in fct_job_postings.
+
+  - name: stg_job_skills
+    description: >
+      One row per (job_id, skill_id) pair, straight off the raw table.
+      Deliberately boring; rename, order, trim are the mandatory working.
+    config:
+      persist_docs:
+        relation: true
+        columns: true
+    columns:
+    - name: job_id
+      description: Every pair's parent exist in stg_job_postings
+    - name: skill_id
+      description: Skill key for the pair; the human-readable text 
+    - name: skill_keyword
+      description: Skills text as extracted, trimmed.
