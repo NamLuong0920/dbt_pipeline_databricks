@@ -28,8 +28,14 @@ models:
       description: The type of schedule for the job (e.g., full-time, part-time, contract).
     - name: job_work_from_home
       description: Indicates if the job allows working from home.
-    - name: job_extensions_raw
-      description: The raw extensions JSON for the job posting, if available.
+    - name: has_no_degree_mentioned
+      description: Indicates whether the posting mentions that no degree is required.
+    - name: has_paid_time_off
+      description: Indicates whether the posting mentions paid time off.
+    - name: has_dental_insurance
+      description: Indicates whether the posting mentions dental insurance.
+    - name: has_health_insurance
+      description: Indicates whether the posting mentions health insurance.
     - name: searched_at
       description: The date and time the job posting was scraped.
     - name: search_term

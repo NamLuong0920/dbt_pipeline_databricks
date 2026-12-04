@@ -3,3 +3,6 @@ dbt_packages/
 dbt_internal_packages/
 logs/
 .env
+
+analyses/jinja_ex.sql
+analyses/jinja_example.sql
