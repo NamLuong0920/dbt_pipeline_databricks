@@ -47,9 +47,9 @@ cleaned AS (
         search_term,
         search_location,
         {% for keyword in extension_keywords -%}
-        ARRAY_CONTAINS(job_extensions, "{{ keyword }}") AS has_{{ keyword | replace(' ', '_') | lower }}
+        ARRAY_CONTAINS(job_extensions, "{{ keyword }}") AS has_{{ slugify(keyword) }}
         {{- "," if not loop.last else "" }}
-        {%- endfor %}
+        {% endfor %}
     FROM parsed
 )
 
