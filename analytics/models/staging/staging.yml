@@ -18,12 +18,22 @@ models:
       description: The trimmed name of the company posting the job, the natural key of dim_company.
     - name: job_location
       description: The location of the job posting.
-    - name: job_via
+    - name: source_platform
       description: The platform on which the job posting was found.
     - name: job_posted_at
       description: The date and time the job posting was made.
     - name: job_salary
       description: Raw salary text, unparsed for now.
+    - name: salary_min
+      description: The minimum salary extracted from the job_salary field.
+    - name: salary_max
+      description: The maximum salary extracted from the job_salary field.
+    - name: salary_avg
+      description: The average of the minimum and maximum salary extracted from the job_salary field.
+    - name: salary_frequency
+      description: The frequency of the salary (e.g., year, month, week) extracted from the job_salary field.
+    - name: salary_currency
+      description: The currency of the salary extracted from the job_salary field.
     - name: job_schedule_type
       description: The type of schedule for the job (e.g., full-time, part-time, contract).
     - name: job_work_from_home
