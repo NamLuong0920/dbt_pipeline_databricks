@@ -22,4 +22,8 @@ SELECT
     has_paid_time_off,
     has_dental_insurance,
     has_health_insurance
-FROM job_postings;
+FROM job_postings
+QUALIFY ROW_NUMBER() OVER (
+    PARTITION BY job_id
+    ORDER BY searched_at DESC
+) = 1

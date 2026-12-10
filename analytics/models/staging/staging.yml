@@ -12,6 +12,8 @@ models:
       description: >
         The scraper's posting id. Not unique at this grain by design; 
         uniqueness is promised, and tested, at fct_job_postings. 
+      data_tests:
+        - not_null
     - name: job_title
       description: The title of the job posting.
     - name: company_name
@@ -26,8 +28,12 @@ models:
       description: Raw salary text, unparsed for now.
     - name: salary_min
       description: The minimum salary extracted from the job_salary field.
+      data_tests:
+        - non_negative
     - name: salary_max
       description: The maximum salary extracted from the job_salary field.
+      data_tests:
+        - non_negative
     - name: salary_avg
       description: The average of the minimum and maximum salary extracted from the job_salary field.
     - name: salary_frequency
@@ -36,6 +42,12 @@ models:
       description: The currency of the salary extracted from the job_salary field.
     - name: job_schedule_type
       description: The type of schedule for the job (e.g., full-time, part-time, contract).
+      data_tests:
+        - accepted_values:
+            arguments:
+              values: ['Full-time', 'Part-time', 'Contractor', 'Internship']
+            config:
+              severity: warn
     - name: job_work_from_home
       description: Indicates if the job allows working from home.
     - name: has_no_degree_mentioned
@@ -50,6 +62,10 @@ models:
       description: The date and time the job posting was scraped.
     - name: search_term
       description: The search term used to find the job posting.
+      data_tests:
+        - accepted_values:
+            arguments:
+              values: ['Data Engineer', 'Data Analyst', 'Data Scientist']
     - name: search_location
       description: The location used in the search for the job posting.
     - name: search_date
