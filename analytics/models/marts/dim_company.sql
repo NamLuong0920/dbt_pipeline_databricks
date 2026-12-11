@@ -11,4 +11,4 @@ SELECT
         END) AS avg_salary_year
 FROM job_postings
 WHERE company_name IS NOT NULL
-GROUP BY company_name;
+GROUP BY company_name
