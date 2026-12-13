@@ -1,6 +1,6 @@
 # Job Posting Pipeline - DBT + Databricks
 
-![dbt pipeline diagram](img/dbt_pipeline_databricks.png)
+![dbt pipeline databricks](img/dbt_pipeline_databricks.png)
 
 A production dbt pipeline on **Databricks** over 843,097 raw job-posting scrapes, rebuilt nightly by a scheduled job with zero secrets.
 
