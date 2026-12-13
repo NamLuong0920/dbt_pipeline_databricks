@@ -1,3 +1,12 @@
+{{
+    config(
+        materialized='incremental',
+        incremental_strategy='merge',
+        unique_key='job_id'
+    )
+}}
+
+
 WITH job_postings AS (
     SELECT * 
     FROM {{ ref("stg_job_postings") }}
@@ -23,7 +32,21 @@ SELECT
     has_dental_insurance,
     has_health_insurance
 FROM job_postings
+
+
+{% if is_incremental() %}
+
+  -- this filter will only be applied on an incremental run
+  -- (uses >= to include records whose timestamp occurred since the last run of this model)
+  -- (If event_time is NULL or the table is truncated, the condition will always be true and load all records)
+WHERE search_date > (SELECT MAX(search_date) FROM {{ this }})
+
+{% endif %}
+
+
 QUALIFY ROW_NUMBER() OVER (
     PARTITION BY job_id
     ORDER BY searched_at DESC
 ) = 1
+
+
