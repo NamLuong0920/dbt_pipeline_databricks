@@ -1,3 +1,4 @@
+# Databricks notebook source
 # COMMAND ----------
 
 REPO = "lukebarousse/dbt_Analytics_Engineering_Course"
