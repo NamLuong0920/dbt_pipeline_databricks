@@ -13,4 +13,7 @@ wheels/
 
 logs/
 
-scripts/
+scripts/backfill_job_posting_snapshot.sql
+scripts/dev_schema.sql
+
+img/
